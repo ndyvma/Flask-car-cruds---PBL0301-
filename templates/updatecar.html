@@ -1,0 +1,62 @@
+{% include 'header.html' %}
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>{{appType}} | Car Project</h1>
+                <h3>Demo:
+                    <a href="{{url_for('createcar')}}">Create</a>
+                    /
+                    <a href="{{url_for('readcar')}}">Read</a>
+                    /
+                    <a href="{{url_for('updatecar')}}">Update</a>
+                    /
+                    <a href="{{url_for('deletecar')}}">Delete</a>
+                    /
+                    <a href="{{url_for('searchcar')}}">Search</a>
+                </h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <h4>Update Car Data</h4>
+
+                {% for row in rows %}
+                <form action="{{ url_for('updatecarsave') }}" method="POST">
+
+                    <input type="hidden" name="oldName" value="{{ row.carname }}">
+
+                    <div class="form-group">
+                        <label>Car Name</label>
+                        <input type="text" class="form-control" name="carName" value="{{ row.carname }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Car Brand</label>
+                        <input type="text" class="form-control" name="carBrand" value="{{ row.carbrand }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Car Model</label>
+                        <input type="text" class="form-control" name="carModel" value="{{ row.carmodel }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Car Price</label>
+                        <input type="text" class="form-control" name="carPrice" value="{{ row.carprice }}">
+                    </div>
+
+                    <br>
+                    <button type="submit" class="btn btn-primary">
+                        Update
+                    </button>
+                    <hr>
+                </form>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+</body>
+{% include 'footer.html' %}
